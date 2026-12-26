@@ -4,28 +4,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
 <title>0xP4J∆R WAS HERE</title>
+
 <style>
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
+
 html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #000;
+  background: #080808;
+  font-family: Arial, Helvetica, sans-serif;
 }
+
+/* VIDEO BACKGROUND */
 #background {
   position: fixed;
   inset: -40px;
   width: calc(100% + 80px);
   height: calc(100% + 80px);
   object-fit: cover;
-  filter: blur(35px) brightness(.45);
+  filter: blur(35px) brightness(.35);
   transform: scale(1.1);
 }
+
 #main {
   position: fixed;
   inset: 0;
@@ -33,58 +40,247 @@ html, body {
   height: 100%;
   object-fit: contain;
 }
+
+/* WELCOME SCREEN */
 #start {
   position: fixed;
   inset: 0;
   z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background:
+    radial-gradient(ellipse at 50% 45%, #282016 0%, #11100e 38%, #080808 80%);
+  transition: opacity .7s ease, visibility .7s;
+}
+
+#start::before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 1px solid rgba(212,175,105,.16);
+  pointer-events: none;
+}
+
+#start::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(192,148,75,.09);
+  filter: blur(100px);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+  color: #fff;
+  animation: appear 1s ease;
+}
+
+.logo {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 35px;
   display: grid;
   place-items: center;
-  background: #000;
+  border: 1px solid rgba(221,185,119,.5);
+  color: #d9b879;
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: -2px;
 }
-button {
-  padding: 16px 30px;
-  border: 0;
-  border-radius: 8px;
-  background: white;
-  color: black;
-  font-size: 17px;
+
+.label {
+  color: #c5a36d;
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-size: clamp(32px, 7vw, 65px);
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: -2px;
+}
+
+h1 span {
+  color: #d8b779;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+.description {
+  max-width: 410px;
+  margin: 22px auto 35px;
+  color: #aaa39a;
+  font-size: 14px;
+  line-height: 1.8;
+  letter-spacing: .3px;
+}
+
+#start button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  min-width: 210px;
+  padding: 17px 25px;
+  border: 1px solid #c8a66e;
+  background: #c8a66e;
+  color: #111;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+#start button:hover {
+  background: transparent;
+  color: #d8b779;
+}
+
+.arrow {
+  font-size: 18px;
+  transition: transform .3s;
+}
+
+#start button:hover .arrow {
+  transform: translateX(5px);
+}
+
+.footer {
+  margin-top: 55px;
+  color: #625e57;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 480px) {
+  #start::before {
+    inset: 10px;
+  }
+
+  .logo {
+    margin-bottom: 28px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  .footer {
+    margin-top: 40px;
+  }
 }
 </style>
 </head>
+
 <body>
 
+<!-- VIDEO -->
 <video id="background" muted playsinline loop></video>
 <video id="main" playsinline loop></video>
 
+<!-- WELCOME -->
 <div id="start">
-  <button onclick="startVideo()">Welcome to LPK Cahaya Mulia, CLICK ME</button>
+  <div class="content">
+
+    <div class="logo">CM</div>
+
+    <div class="label">
+      LPK CAHAYA MULIA
+    </div>
+
+    <h1>
+      Welcome to<br>
+      <span>LPK Cahaya Mulia</span>
+    </h1>
+
+    <p class="description">
+      Discover new opportunities, expand your knowledge,
+      and take the next step toward your future.
+    </p>
+
+    <button onclick="startVideo()">
+      GET STARTED
+      <span class="arrow">→</span>
+    </button>
+
+    <div class="footer">
+      LPK CAHAYA MULIA · WELCOME
+    </div>
+
+  </div>
 </div>
 
 <script>
 const url = "https://c.termai.cc/v162/Hfd.mp4";
+
 const bg = document.getElementById("background");
 const main = document.getElementById("main");
+const start = document.getElementById("start");
 
-bg.src = url;
-main.src = url;
+let started = false;
 
-async function startVideo() {
-  try {
-    await document.documentElement.requestFullscreen();
+function startVideo() {
+  if (started) return;
+  started = true;
 
-    bg.muted = true;
-    main.muted = false;
-    main.volume = 1;
-
-    await Promise.all([
-      bg.play(),
-      main.play()
-    ]);
-
-    document.getElementById("start").remove();
-  } catch (e) {
-    alert("0xP4J∆R WAS HERE " + e.message);
+  // Fullscreen optional
+  if (document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen()
+      .catch(() => {});
   }
+
+  // Configure video
+  bg.src = url;
+  main.src = url;
+
+  bg.muted = true;
+  main.muted = false;
+  main.volume = 1;
+
+  bg.load();
+  main.load();
+
+  // Play video
+  const bgPlay = bg.play().catch(() => {});
+  const mainPlay = main.play();
+
+  mainPlay.then(() => {
+    start.style.opacity = "0";
+    start.style.visibility = "hidden";
+
+    setTimeout(() => {
+      start.remove();
+    }, 750);
+
+  }).catch(() => {
+    started = false;
+  });
 }
 </script>
 
